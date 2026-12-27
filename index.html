@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<title>Jeux du jour</title>
+<title>Plot twist</title>
 <meta name="description" content="Avant / Après, Carrefour et Trait d’union : trois jeux de mots, une partie par jour.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=GFS+Didot&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0d5557;--ink:#fff1dc;--on:#0d5557;--key:#0a4143;--kt:#fff1dc;--tf:"Abril Fatface","GFS Didot",Didot,serif;--lf:var(--tf)}
+:root[data-tab="3"]{color-scheme:light;--bg:#fff1dc;--on:#fff1dc;--ink:#2a0f05}[data-tab="3"] nav{display:none}
 :root[data-tab="2"]{color-scheme:light;--bg:#f7b92e;--on:#fff1dc;--ink:#2a0f05;--key:#dc9d12}
 :root[data-tab="1"]{--bg:#ad3c17;--on:#ad3c17;--key:#852b0e}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -15,13 +16,32 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .gm{max-width:940px;margin:auto;padding:14px 16px 40px;display:grid;gap:14px 40px;grid-template:"t" "b" "k" "r" / minmax(0,1fr)}
 @media(min-width:680px){.gm{grid-template:"b t" auto "b r" auto "b k" 1fr / minmax(0,1fr) minmax(0,1fr)}}
-nav .b{padding:6px clamp(9px,2.6vw,14px);font-size:clamp(15px,4.2vw,17px)}nav.r{gap:6px}nav{max-width:940px;margin:auto;padding:14px 16px 0}
+nav .b{padding:6px clamp(9px,2.6vw,14px);font-size:clamp(15px,4.2vw,17px)}nav.r{gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}nav .b{flex:none}#s0,#s1{display:contents}nav .hm{padding:0;width:44px;display:grid;place-content:center}@media(max-width:679px){nav .b:not(.hm){padding:6px 9px;font-size:15px}nav.r{padding-inline:12px;gap:5px}}nav{max-width:940px;margin:auto;padding:14px 16px 0}
 .b{min-height:44px;padding:6px 16px;border:1.5px solid var(--ink);border-radius:99px}
 .b[aria-pressed=true],.b[aria-selected=true]{background:var(--ink);color:var(--on)}
 .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><svg width="100%" height="36" aria-hidden="true" style="display:block"><defs><pattern id="m" width="180" height="36" patternUnits="userSpaceOnUse"><path d="M0 0h180v36H0z" fill="#0a4143"/><path d="M36 0H18a18 18 0 0 0 0 36h18z" fill="#f36f2b"/><path d="M36 0h18a18 18 0 0 1 0 36H36z" fill="#f7b92e"/><circle cx="90" cy="18" r="18" fill="#fff1dc"/><path d="M108 0h18a18 18 0 0 1 0 36h-18z" fill="#f7b92e"/><path d="M180 0h-18a18 18 0 0 0 0 36h18z" fill="#f36f2b"/></pattern></defs><path fill="url(#m)" d="M0 0h4000v36H0z"/></svg><nav class="r" role="tablist" aria-label="Jeux"><button class="b" role="tab" id="tab0" data-tab="0" aria-controls="p0">Avant / Après</button><button class="b" role="tab" id="tab1" data-tab="1" aria-controls="p1">Carrefour</button><button class="b" role="tab" id="tab2" data-tab="2" aria-controls="p2">Trait d’union</button></nav>
-<main><div class="gm" id="p0" role="tabpanel" aria-labelledby="tab0">
+</style></head><body><svg class="fr" width="100%" height="36" aria-hidden="true" style="display:block"><defs><pattern id="m" width="180" height="36" patternUnits="userSpaceOnUse"><path d="M0 0h180v36H0z" fill="#0a4143"/><path d="M36 0H18a18 18 0 0 0 0 36h18z" fill="#f36f2b"/><path d="M36 0h18a18 18 0 0 1 0 36H36z" fill="#f7b92e"/><circle cx="90" cy="18" r="18" fill="#fff1dc"/><path d="M108 0h18a18 18 0 0 1 0 36h-18z" fill="#f7b92e"/><path d="M180 0h-18a18 18 0 0 0 0 36h18z" fill="#f36f2b"/></pattern></defs><path fill="url(#m)" d="M0 0h4000v36H0z"/></svg><nav class="r" role="tablist" aria-label="Jeux"><button class="b hm" role="tab" id="tab3" data-tab="3" aria-controls="p3" aria-label="Accueil"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12a10 10 0 0 1 20 0z" fill="currentColor"/><path d="M5 14h14v8h-4v-4a3 3 0 0 0-6 0v4H5z" fill="currentColor"/></svg></button><button class="b" role="tab" id="tab0" data-tab="0" aria-controls="p0">Avant / Après</button><button class="b" role="tab" id="tab1" data-tab="1" aria-controls="p1">Carrefour</button><button class="b" role="tab" id="tab2" data-tab="2" aria-controls="p2">Trait d’union</button></nav>
+<main>
+<style>
+#p3{max-width:640px;margin:auto;padding:26px 0 44px;overflow-x:clip}#p3 header{padding:0 20px;margin-bottom:22px}#p3 h1{font-size:clamp(46px,13vw,76px);margin:0 0 8px}#p3 header p{font-size:19px;margin:0}
+/* trois grandes tuiles en demi-rond, qui entrent par un bord puis par l'autre */
+.tu{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:14px;align-items:center;width:calc(100% - 18px);min-height:128px;margin-bottom:10px;padding:16px 34px 16px 20px;text-align:start;border-radius:0 64px 64px 0;background:#0d5557;color:#fff1dc;animation:gl .5s both}
+.tu:nth-of-type(2){margin-inline-start:18px;grid-template-columns:62px minmax(0,1fr);padding:16px 20px 16px 34px;border-radius:64px 0 0 64px;background:#ad3c17;animation-delay:.08s;--dx:60px}.tu:nth-of-type(2) .ro{order:-1}.tu:nth-of-type(3){background:#f7b92e;color:#2a0f05;animation-delay:.16s}
+@keyframes gl{from{transform:translateX(var(--dx,-60px));opacity:0}}
+.tu b{display:block;font:400 clamp(26px,7.4vw,34px)/1.05 var(--tf)}.tu span{display:block;font-size:16px;line-height:1.25;margin-top:5px}.tu .et2{font-weight:600;font-size:17px}
+.tu .ro{width:62px;height:62px;margin:0;display:grid;place-content:center;border:2px solid currentColor;border-radius:50%;font:400 21px/1 var(--tf)}.tu .fini{background:#fff1dc;color:#2a0f05;border-color:#fff1dc}
+#jf{padding:14px 20px 0;display:grid;gap:10px;justify-items:start}#jf p{margin:0;font-size:19px}#p3 #jp{display:flex;gap:10px;align-items:center;background:var(--ink);color:#fff1dc;min-height:50px;padding:8px 24px}
+/* on écrit au clavier du téléphone : tout ce qui n'est pas le jeu s'efface */
+.mini{display:none}#nat{display:none}
+@media(max-width:679px){
+#board{position:relative}#nat{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;font-size:20px;z-index:2}#board.fin #nat{display:none}
+.tape svg.fr{display:none!important}.tape nav,.tape .gm header,.tape .rg{display:none}.tape .gm{padding-top:8px;gap:8px}
+.tape #board{max-width:270px}.tape #board .k{font-size:27px}.tape .mini{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;white-space:nowrap}.mini i{display:inline-block;width:14px;height:14px;margin-inline-end:5px;vertical-align:-2px}
+.tape #tc{margin:0 0 4px;font-size:18px!important}.tape .ci,.tape .trois .ci:not([data-c=a]){height:46px;font-size:19px;padding:8px 0 0}.tape .ci:not([data-c=a]){padding:0 0 8px!important}.tape .tr{gap:2px}.tape .tr i{width:11px;height:5px}.tape #sc{gap:4px}.tape .rp input{height:50px;line-height:50px;font-size:24px}.tape #tm{min-height:0;margin:4px 0}}
+</style>
+<div id="p3" role="tabpanel" aria-label="Accueil" hidden><header><h1>Plot twist</h1><p id="jd"></p></header><div id="jt"></div><div id="jf"></div></div>
+<div class="gm" id="p0" role="tabpanel" aria-labelledby="tab0">
 <style>
 h1{font:400 clamp(40px,8vw,58px)/1 var(--tf);margin:0 0 8px}p{margin:0 0 10px}
 #lg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:16px;line-height:1.2}#lg .k{width:52px;height:52px;font-size:28px;margin-bottom:6px}
@@ -39,17 +59,16 @@ h1{font:400 clamp(40px,8vw,58px)/1 var(--tf);margin:0 0 8px}p{margin:0 0 10px}
 .z{text-align:center;font-size:16px;padding-top:4px}
 #say{min-height:30px;margin:10px 0 0;text-align:center;font-size:21px}
 </style>
-<section id="board" aria-label="Grille"><div id="rows"></div><div class="row" id="rng"></div><div id="say" role="status"></div></section>
+<section id="board" aria-label="Grille"><div class="mini" aria-hidden="true"><span><i style="background:#f36f2b;border-radius:50% 0 0 50%"></i>avant</span><span><i style="background:#f7b92e;border-radius:0 50% 50% 0"></i>après</span><span><i style="background:#fff1dc;border-radius:50%"></i>trouvée</span></div><form id="nf"><input id="nat" aria-label="Ton mot de cinq lettres" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="send"></form><div id="rows"></div><div class="row" id="rng"></div><div id="say" role="status"></div></section>
 <style>
 #kb{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin-bottom:12px}
 #kb button{height:46px;background:var(--key);color:var(--kt);border-radius:5px;font:400 21px/1 var(--lf)}
 #kb button{border-radius:50%}
 #kb button.w{background:var(--ink);color:var(--on);border-radius:5px;font:600 18px/1 "EB Garamond",Garamond,serif}
 #ent{grid-column:span 5}#del{grid-column:span 4}
-#kb.az{grid-template-columns:repeat(20,minmax(0,1fr));gap:6px 4px;margin-inline:-8px}.az button{grid-column:span 2}#kb.az button{border-radius:9px;height:50px;font-size:20px}#kb.az button.w{grid-column:span 4;font-size:15px}
-.al{grid-column:1/-1;display:flex;justify-content:space-between;font-size:14px;padding:0 6px 2px;opacity:.85}
+
 </style>
-<section style="grid-area:k" aria-label="Clavier"><div id="kb"></div><div class="r"><button class="b" id="share" hidden>Copier mon résultat</button><button class="b" id="aid">Aide</button></div></section>
+<section style="grid-area:k" aria-label="Clavier"><div id="kb"></div><div class="r"><button class="b" id="aid">Aide</button><span id="s0"></span></div></section>
 </div>
 <style>
 #gb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 16px;gap:5px;align-items:center}
@@ -81,9 +100,9 @@ h1{font:400 clamp(40px,8vw,58px)/1 var(--tf);margin:0 0 8px}p{margin:0 0 10px}
 
 </style>
 <div class="gm" id="p1" role="tabpanel" aria-labelledby="tab1" hidden>
-<header style="grid-area:t"><h1>Carrefour</h1><p id="cj"></p><p>Chaque ligne et chaque colonne a un point commun caché.</p></header><div style="grid-area:r" class="rg"><p>Touche deux mots pour les échanger. Tu as quatre vérifications, pas une de plus.</p><p>Tout se joue sur le sens des mots et les expressions, jamais sur leurs lettres. L'ordre des lignes et des colonnes ne compte pas.</p></div>
+<header style="grid-area:t"><h1>Carrefour</h1><p id="cj"></p><p>Organise les mots pour qu’ils appartiennent chacun à une ligne et une colonne cohérentes.</p></header><div style="grid-area:r" class="rg"><p>Touche deux mots pour les échanger. Tu as quatre vérifications, pas une de plus.</p><p>Tout se joue sur le sens des mots et les expressions, jamais sur leurs lettres. L'ordre des lignes et des colonnes ne compte pas.</p></div>
 <section style="grid-area:b" aria-label="Grille de mots"><div id="gb"></div><div id="fi" hidden></div><div id="sb" role="status"></div></section>
-<section style="grid-area:k"><div class="r"><button class="b" id="vb">Vérifier</button><button class="b" id="mix">Mélanger</button><button class="b" id="rb">Voir la réponse</button><button class="b" id="op" hidden></button><button class="b" id="cb" hidden>Copier mon résultat</button></div></section></div>
+<section style="grid-area:k"><div class="r"><button class="b" id="vb">Vérifier</button><button class="b" id="mix">Mélanger</button><button class="b" id="rb">Voir la réponse</button><span id="s1"></span><button class="b" id="op" hidden></button></div></section></div>
 <style>
 #p2 h1{font-size:clamp(38px,7vw,54px)}
 #sc{display:grid;justify-items:center;gap:7px;max-width:340px;margin:0 auto;grid-template-areas:"a" "ta" "r" "tb" "b"}
@@ -155,11 +174,24 @@ function drawB(){const B=cur(),G=CAR[GR],f=document.activeElement?.dataset?.w,L=
  $('gb').hidden=!!B.done;$('fi').hidden=!B.done;if(!B.done)$('fi').dataset.v='';
  // on ne redessine la fin que si elle change, pour ne pas relancer l'animation
  if(B.done&&$('fi').dataset.v!=vu){$('fi').dataset.v=vu;$('fi').innerHTML=card?`<button id="ca" aria-label="Retourner la carte et voir les thèmes"><span class="bt">Tout se croise !</span><span class="mo">${G.w.map((q,r)=>q.map((w,c)=>{const k=w.length*3+r*5+c*7;return`<i class="pp y${k%4} z${(k>>1)%3}" style="--i:${r*4+c}"></i>`}).join('')).join('')}</span><span>Carrefour, ${JOUR}</span><span class="vf">${[...Array(VMAX).keys()].map(i=>`<i class="${i<B.n?'y':''}"></i>`).join('')}</span><span>Trouvé en ${vs} sur ${VMAX}</span></button>`:`<h2 class="bt">${['','Tout se croise !','La réponse','Raté de peu !'][B.done]}</h2>${labels(G)}`}
- $('op').hidden=B.done!=1;$('op').textContent=card?'Voir les thèmes':'Revoir la carte';
- $('vb').hidden=$('mix').hidden=$('rb').hidden=!!B.done;$('cb').hidden=B.done!=1;
+ $('s1').innerHTML=B.done?suite(1)+' '+PART:'';$('op').hidden=B.done!=1;$('op').textContent=card?'Voir les thèmes':'Revoir la carte';
+ $('vb').hidden=$('mix').hidden=$('rb').hidden=!!B.done;
  $('cj').textContent='Grille du '+JOUR+'.';$('rb').textContent=sur?'Oui, abandonner':'Voir la réponse';
  if(f!=null)$('gb').querySelector(`[data-w="${f}"]`)?.focus({preventScroll:true})}
-function tab(t){S.tab=t;document.documentElement.dataset.tab=t;document.dispatchEvent(new CustomEvent('onglet',{detail:t}));for(const i of[0,1,2]){$('p'+i).hidden=i!=t;$('tab'+i).setAttribute('aria-selected',i==t)}}
+const PART='<button class="b" data-tab="3">Partager</button>',NOMS=['Avant / Après','Carrefour','Trait d’union'],DIT=['Un mot de cinq lettres, guidé par l’ordre alphabétique.','Seize mots à ranger en lignes et en colonnes.','Le mot qui relie les indices, en cinq manches.'];
+// état d'un jeu : f = fini, e = phrase, r = résultat court
+const etat=t=>{const pl=(n,m)=>n+' '+m+(n>1?'s':'');if(t==0){const n=S.g.t.length;return end()?{f:1,e:won()?'Trouvé en '+pl(n,'essai'):'Raté pour aujourd’hui',r:(won()?n:'X')+'/'+MAX}:{e:n?'En cours, '+pl(n,'essai'):'À jouer'}}
+ if(t==1){const B=cur();return B.done?{f:1,e:B.done==1?'Réussi en '+pl(B.n,'vérification'):'Raté pour aujourd’hui',r:(B.done==1?B.n:'X')+'/'+VMAX}:{e:B.n?'En cours, '+pl(B.n,'vérification'):'À jouer'}}
+ const u=window.etatTU?.()||{n:0,t:0};return u.n>4?{f:1,e:u.t+' points sur 5000',r:''+u.t}:{e:u.n?'En cours, manche '+(u.n+1)+' sur 5':'À jouer'}};
+const suite=t=>{const n=[1,2].map(k=>(t+k)%3).find(k=>!etat(k).f);return n==null?'':`<button class="b" data-tab="${n}">Jouer à ${NOMS[n]}</button>`};window.suiteJeu=suite;
+function accueil(){const E=[0,1,2].map(etat),n=E.filter(x=>x.f).length,j=now.toLocaleDateString('fr-FR',{weekday:'long'});
+ $('jd').textContent=j[0].toUpperCase()+j.slice(1)+' '+JOUR+'. '+['Trois jeux, une partie de chaque.','Plus que deux.','Plus qu’un.','Journée complète !'][n];
+ $('jt').innerHTML=E.map((x,t)=>`<button class="tu" data-tab="${t}"><div><b>${NOMS[t]}</b><span>${DIT[t]}</span><span class="et2">${x.e}</span></div><span class="ro ${x.f?'fini':''}" aria-hidden="true">${x.r||'<svg viewBox="0 0 20 20" width="22" height="22"><path d="M5 2a10 8 0 0 1 0 16z" fill="currentColor"/></svg>'}</span></button>`).join('');
+ $('jf').innerHTML=(n==3?'<p>Rendez-vous demain pour trois nouvelles parties.</p>':'')+(n?`<button class="b" id="jp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 13v7h14v-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${n==3?'Partager ma journée':'Partager mes scores'}</button>`:'')}
+async function partage(b){const E=[0,1,2].map(etat),x=`Plot twist, ${JOUR}\n`+E.map((e,t)=>e.f?NOMS[t]+' : '+e.r+(t==2?'/5000':''):'').filter(Boolean).join('\n')+(/github\.io$/.test(location.hostname)?'\n'+location.origin+location.pathname:'');
+ try{if(tel.matches&&navigator.share)return await navigator.share({text:x});await navigator.clipboard.writeText(x);b.lastChild.textContent='Copié'}catch(e){if(e?.name!='AbortError')b.lastChild.textContent='Copie impossible ici'}}
+document.addEventListener('tu',()=>{if(S?.tab==3)accueil()});
+function tab(t){S.tab=t;document.documentElement.dataset.tab=t;document.dispatchEvent(new CustomEvent('onglet',{detail:t}));if(t==3)accueil();for(const i of[0,1,2,3]){$('p'+i).hidden=i!=t;$('tab'+i).setAttribute('aria-selected',i==t)}}
 const st=(l,x)=>l==x?'ok':x<l?'av':'ap',sec=()=>SEC[S.g.i];
 const won=()=>S.g.t.at(-1)==sec(),end=()=>won()||S.g.t.length>=MAX;
 const save=()=>{try{localStorage.setItem('avap1',JSON.stringify(S))}catch{}};
@@ -168,37 +200,44 @@ function draw(){const g=S.g,s=sec(),T={ok:'bonne lettre',av:'la bonne est avant'
  $('rng').innerHTML=S.help&&!end()?[0,1,2,3,4].map(i=>{let a=0,b=25;g.t.forEach(w=>{const x=AZ.indexOf(w[i]),k=st(w[i],s[i]);if(k=='ok')a=b=x;else if(k=='av')b=Math.min(b,x-1);else a=Math.max(a,x+1)});return`<div class="z">${a==b?AZ[a]:AZ[a]+' à '+AZ[b]}</div>`}).join(''):'';
  $('say').textContent=msg||(won()?`Trouvé en ${g.t.length} essai${g.t.length>1?'s':''} ! Nouveau mot demain.`:end()?`C'était ${s}. Nouveau mot demain.`:'');
  $('sub').textContent='Mot du '+JOUR+' : cinq lettres, quatre essais.';
- $('aid').setAttribute('aria-pressed',!!S.help);$('share').hidden=!end();
+ $('aid').setAttribute('aria-pressed',!!S.help);{const n=$('nat'),f=end();if(n.value.toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'')!=g.cur)n.value=g.cur;$('board').classList.toggle('fin',f);if(f&&document.activeElement==n)n.blur();const e=$('ec');if(e){e.hidden=f;e.textContent=g.cur.length==5?'Valider':'Écrire un mot'}$('s0').innerHTML=f?suite(0)+' '+PART:''}
 }
 function key(k){const g=S.g;if(end())return;msg='';
  if(k=='del')g.cur=g.cur.slice(0,-1);
  else if(k=='ent'){if(g.cur.length<5)msg='Il faut cinq lettres.';else if(!W5.has(g.cur))msg=g.cur+' n\'est pas dans mon dictionnaire.';else{g.t.push(g.cur);g.cur='';fresh=true}}
  else if(g.cur.length<5)g.cur+=k;
  save();draw()}
-const tel=matchMedia('(max-width:679px)'),tch=l=>`<button data-k="${l}">${l}</button>`,DEL='<button class="w" id="del" data-k="del">Effacer</button>',ENT='<button class="w" id="ent" data-k="ent">Valider</button>';
-const clavier=()=>{$('kb').className=tel.matches?'az':'';$('kb').innerHTML=tel.matches?`<div class="al" aria-hidden="true">${[...AZ].map(l=>`<span>${l}</span>`).join('')}</div>`+[...'AZERTYUIOPQSDFGHJKLM'].map(tch).join('')+ENT+[...'WXCVBN'].map(tch).join('')+DEL:[...AZ].map(tch).join('')+DEL+ENT};
-clavier();tel.addEventListener('change',clavier);
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#p2'))return;if(b.dataset.k)return key(b.dataset.k);
- if(b.dataset.tab){tab(+b.dataset.tab);return save()}
+const tel=matchMedia('(max-width:679px)');
+const clavier=()=>{$('kb').innerHTML=tel.matches?'<button class="w" id="ec" style="grid-column:1/-1">Écrire un mot</button>':[...AZ].map(l=>`<button data-k="${l}">${l}</button>`).join('')+'<button class="w" id="del" data-k="del">Effacer</button><button class="w" id="ent" data-k="ent">Valider</button>'};
+clavier();tel.addEventListener('change',()=>{clavier();if(S)draw()});
+$('nat').addEventListener('input',e=>{if(end())return;const v=e.target.value.normalize('NFD').toUpperCase().replace(/[^A-Z]/g,'').slice(0,5);S.g.cur=v;msg='';if(!e.isComposing&&e.target.value!=v)e.target.value=v;save();draw()});
+$('nf').addEventListener('submit',e=>{e.preventDefault();key('ent')});
+// mode saisie : actif tant qu'un champ a le focus sur téléphone
+const tape=()=>{const f=tel.matches&&/^(nat|mot)$/.test(document.activeElement?.id),c=document.documentElement.classList;if(f==c.contains('tape'))return;c.toggle('tape',f);if(f){scrollTo(0,0);setTimeout(()=>scrollTo(0,0),350)}};
+document.addEventListener('focusin',e=>{if(/^(nat|mot)$/.test(e.target.id))tape()});
+// toucher Valider ne ferme pas le clavier et ne décale pas la page sous le doigt
+document.addEventListener('mousedown',e=>{if(e.target.closest('#tv button,#ec'))e.preventDefault()});document.addEventListener('focusout',()=>setTimeout(tape,260));window.finSaisie=tape;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||(b.closest('#p2')&&!b.dataset.tab))return;if(b.dataset.k)return key(b.dataset.k);
+ if(b.dataset.tab){tab(+b.dataset.tab);save();return scrollTo(0,0)}
+ if(b.id=='jp')return partage(b);
+ if(b.id=='ec'){if(S.g.cur.length==5)key('ent');if(!end())$('nat').focus();return}
  if(b.closest('#p1')){const B=cur(),d=b.dataset;mb='';if(b.id!='rb')sur=false;
   if(d.w!=null){if(B.done)return;const n=+d.w;if(sel==null)sel=n;else{if(sel!=n){[B.o[sel],B.o[n]]=[B.o[n],B.o[sel]];B.seen=0}sel=null}}
   else{sel=null;
    if(b.id=='op'||b.id=='ca')B.open=!B.open;
    else if(b.id=='vb'){B.n++;B.seen=1;if([...lines(B.o),...cols(B.o)].every(coh))B.done=1;else if(B.n>=VMAX){B.o=full();B.done=3}}
    else if(b.id=='mix'){B.o=stir();B.seen=0}
-   else if(b.id=='rb'){if(sur){B.o=full();B.done=2}sur=!sur}
-   else if(b.id=='cb'){const f=x=>{mb=x;drawB()};try{navigator.clipboard.writeText(`Carrefour, ${JOUR} : grille trouvée en ${B.n} vérification${B.n>1?'s':''}`).then(()=>f('Résultat copié.'),()=>f('Copie impossible ici.'))}catch{f('Copie impossible ici.')}return}}
+   else if(b.id=='rb'){if(sur){B.o=full();B.done=2}sur=!sur}}
   save();return drawB()}
  if(b.id=='aid')S.help=!S.help;
- else if(b.id=='share'){const s=sec(),t=`Avant / Après, ${JOUR} : ${won()?S.g.t.length:'X'}/${MAX}\n`+S.g.t.map(w=>[...w].map((l,i)=>({av:'◐',ap:'◑',ok:'●'})[st(l,s[i])]).join('')).join('\n');const f=x=>{msg=x;draw()};try{navigator.clipboard.writeText(t).then(()=>f('Résultat copié.'),()=>f('Copie impossible ici.'))}catch{f('Copie impossible ici.')}return}
  save();draw()});
-document.addEventListener('keydown',e=>{if(!S||S.tab||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.normalize('NFD')[0].toUpperCase();
+document.addEventListener('keydown',e=>{if(!S||S.tab||e.target.id=='nat'||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.normalize('NFD')[0].toUpperCase();
  if(e.key=='Backspace'){key('del');e.preventDefault()}
  else if(e.key=='Enter'){const b=e.target.closest?.('button');if(!b||b.dataset.k||S.g.cur){key('ent');e.preventDefault()}}
  else if(e.key.length==1&&AZ.includes(k))key(k)});
 document.addEventListener('visibilitychange',()=>{const n=new Date();if(!document.hidden&&Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)!=today)location.reload()});
 const start=d=>{S=d?.S;if(!S)try{S=JSON.parse(localStorage.getItem('avap1'))}catch{}
- if(!S?.g||!SEC[S.g.i])S={help:false,g:daily()};if(S.g.d!=today)S.g=S.day?.d==today?S.day:daily();delete S.day;S.c??={};cur();tab(S.tab<3?S.tab:0);draw();drawB();save()};
+ if(!S?.g||!SEC[S.g.i])S={help:false,g:daily()};if(S.g.d!=today)S.g=S.day?.d==today?S.day:daily();delete S.day;S.c??={};cur();tab(S.vu==today&&S.tab<3?S.tab:3);S.vu=today;draw();drawB();save()};
 window.claude?.hot?.snapshot?.(()=>({S}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
@@ -686,6 +725,7 @@ const scene=(c,rep,t)=>{const el=$('sc');el.className=c.length==3?'trois':c.leng
  el.innerHTML=c.map((x,i)=>`<div class="ci" data-c="${'abc'[i]}" style="grid-area:${'abc'[i]}">${x}</div>`+perles('abc'[i],t?t[i]:0)).join('')+`<div class="rp">${rep}</div>`;
  el.querySelectorAll('.tr').forEach((x,i)=>x.dataset.c='abc'[i])};
 let G=null,occupe=false;const total=r=>r.reduce((a,x)=>a+x.s,0);
+window.etatTU=()=>{const r=mem.jours[N]||[];return{n:r.length,t:total(r)}};
 function ouvre(){if(G)return;G={n:N,p:grille(N),r:mem.jours[N]||[]};G.r.length>4?fin():manche();if(G.r.length<5)lancer()}
 function manche(vise){const i=G.r.length,p=G.p[i];
  $('tj').textContent='Grille du '+JOUR+', manche '+(i+1)+' sur 5.';
@@ -697,7 +737,7 @@ async function valider(){if(occupe||!$('mot'))return;const p=G.p[G.r.length],s=$
  if(!idx){occupe=true;$('tm').textContent='Le dictionnaire arrive, une seconde…';if(!pret)lancer();const ok=await pret;occupe=false;if(!ok){pret=null;return dit('Le dictionnaire ne s’est pas chargé. Réessaie.')}}
  const w=trouve(s);if(!w)return dit('Je ne connais pas ce mot. Essaie autre chose, ça ne compte pas.');
  if(!p.b.includes(w)&&!p.g.includes(w)&&p.c.some(c=>w==c||w.startsWith(c.slice(0,Math.max(4,c.length-1)))))return dit('Trop facile : ce mot est déjà dans les indices.');
- const r=note(p,w);r.c=p.c.join(' ');if(p.c.length==1)r.m=meilleurs(p,1)[0][0];G.r.push(r);mem.jours[N]=G.r;garde();montre(p,r)}
+ const r=note(p,w);r.c=p.c.join(' ');if(p.c.length==1)r.m=meilleurs(p,1)[0][0];G.r.push(r);mem.jours[N]=G.r;garde();montre(p,r);window.finSaisie()}
 function montre(p,r){scene(p.c,`<div class="mo2 ${r.s==1000?'top':''}">${r.w}</div>`,r.t);$('tm').textContent='';$('tv').hidden=true;
  let v=r.s==1000?'Parfait, les traits se rejoignent.':r.s>=800?'Tout près.':r.s>=600?'Bien vu.':r.s>=400?'Il y a de l’idée.':r.s>=200?'Un peu loin, mais il y a un lien.':'Raté.';
  if('ra'in r){const z=rareteMot(r);v+=` ${r.pr} points de proximité + ${r.ra} de rareté`+(z?` (${z}).`:'.')}
@@ -706,7 +746,7 @@ function montre(p,r){scene(p.c,`<div class="mo2 ${r.s==1000?'top':''}">${r.w}</d
 const phrase=t=>t>=4500?'Magistral.':t>=3500?'Très belle grille.':t>=2500?'Honorable.':t>=1200?'Tu feras mieux demain.':'On va dire que c’était l’échauffement.';
 function fin(){const t=total(G.r);$('tj').textContent='Grille du '+JOUR+'.';$('tc').textContent='Nouvelle grille demain.';$('tf').hidden=true;$('tk').hidden=false;
  $('tk').innerHTML=`<span class="bt">${phrase(t)}</span><span class="pl">${G.r.map((r,i)=>[...Array(8).keys()].map(k=>`<i class="${k<Math.round(r.s/125)?'c'+i%4:''} ${k%2?'d':'g'}" style="--i:${i*8+k}"></i>`).join('')).join('')}</span><span class="to">${t}</span><span>sur 5000, le ${JOUR}</span>`;
- $('tr').innerHTML=`<button class="b" id="tp">Copier mon score</button><div id="rk" aria-live="polite"></div><div class="bil">${G.r.map((r,i)=>`<div><span><b>${G.p[i].c.join(' + ')}</b><br>Ton mot : ${r.w}${r.s<1000?'. Le meilleur : '+(r.m||G.p[i].b.slice(0,3).join(', ')):''}</span><b>${r.s}</b></div>`).join('')}</div>`;classement()}
+ $('tr').innerHTML=`<div class="r">${window.suiteJeu(2)}<button class="b" data-tab="3">Partager</button></div><div id="rk" aria-live="polite"></div><div class="bil">${G.r.map((r,i)=>`<div><span><b>${G.p[i].c.join(' + ')}</b><br>Ton mot : ${r.w}${r.s<1000?'. Le meilleur : '+(r.m||G.p[i].b.slice(0,3).join(', ')):''}</span><b>${r.s}</b></div>`).join('')}</div>`;classement()}
 // classement anonyme : actif seulement sur la version en ligne
 const BASE='https://pmklwrkfkpiuauxpcacc.supabase.co',CLE='sb_publishable_IgGznyc8xQxlNz3ajwE9Dg_l2IOmbcG';
 async function classement(){const el=$('rk');if(!el||!BASE.startsWith('https'))return;let id;
@@ -722,10 +762,9 @@ async function classement(){const el=$('rk');if(!el||!BASE.startsWith('https'))r
  }catch{el.innerHTML='<p>Le classement ne répond pas. Ton score du jour est bien gardé ici, repasse plus tard.</p>'}}
 const i18=(p,n)=>{const b=n-p;return p==1?'Personne n’a fait mieux aujourd’hui.':b?`Ton score dépasse ou égale celui de ${b} joueur${b>1?'s':''}.`:'Tout reste à faire demain.'};
 $('tf').addEventListener('submit',e=>{e.preventDefault();valider()});
-$('p2').addEventListener('click',async e=>{const b=e.target.closest('button');if(b?.id=='ts'){G.r.length>4?fin():manche(true);scrollTo(0,0)}
- if(b?.id=='tp'){const x=`Trait d’union, ${JOUR} : ${total(G.r)}/5000\n`+G.r.map(r=>{const k=Math.round(r.s/125);return'●'.repeat(k)+'○'.repeat(8-k)+' '+r.s}).join('\n');try{await navigator.clipboard.writeText(x);b.textContent='Copié'}catch{b.textContent='Copie impossible ici'}}});
+$('p2').addEventListener('click',async e=>{const b=e.target.closest('button');if(b?.id=='ts'){G.r.length>4?fin():manche(true);scrollTo(0,0)}});
 $('ex').innerHTML=barreaux([['éclair',1000],['tonnerre',432],['foudre',428],['gâteau',344],['pluie',320],['faim',158]]);
 // le dictionnaire (6 Mo) ne se charge que si on ouvre ce jeu
-document.addEventListener('onglet',e=>{if(e.detail==2)ouvre()});if(document.documentElement.dataset.tab=='2')ouvre();
+document.dispatchEvent(new Event('tu'));document.addEventListener('onglet',e=>{if(e.detail==2)ouvre()});if(document.documentElement.dataset.tab=='2')ouvre();
 }
 </script></body></html>
