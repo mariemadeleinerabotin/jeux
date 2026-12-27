@@ -13,8 +13,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.35 "EB Garamond",Garamond,Georgia,serif;overflow-x:clip}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.gm{max-width:940px;margin:auto;padding:14px 16px 40px;display:grid;gap:14px 40px;grid-template:"t" "b" "k" / minmax(0,1fr)}
-@media(min-width:680px){.gm{grid-template:"b t" auto "b k" 1fr / minmax(0,1fr) minmax(0,1fr)}}
+.gm{max-width:940px;margin:auto;padding:14px 16px 40px;display:grid;gap:14px 40px;grid-template:"t" "b" "k" "r" / minmax(0,1fr)}
+@media(min-width:680px){.gm{grid-template:"b t" auto "b r" auto "b k" 1fr / minmax(0,1fr) minmax(0,1fr)}}
 nav .b{padding:6px clamp(9px,2.6vw,14px);font-size:clamp(15px,4.2vw,17px)}nav.r{gap:6px}nav{max-width:940px;margin:auto;padding:14px 16px 0}
 .b{min-height:44px;padding:6px 16px;border:1.5px solid var(--ink);border-radius:99px}
 .b[aria-pressed=true],.b[aria-selected=true]{background:var(--ink);color:var(--on)}
@@ -46,6 +46,8 @@ h1{font:400 clamp(40px,8vw,58px)/1 var(--tf);margin:0 0 8px}p{margin:0 0 10px}
 #kb button{border-radius:50%}
 #kb button.w{background:var(--ink);color:var(--on);border-radius:5px;font:600 18px/1 "EB Garamond",Garamond,serif}
 #ent{grid-column:span 5}#del{grid-column:span 4}
+#kb.az{grid-template-columns:repeat(20,minmax(0,1fr));gap:6px 4px;margin-inline:-8px}.az button{grid-column:span 2}#kb.az button{border-radius:9px;height:50px;font-size:20px}#kb.az button.w{grid-column:span 4;font-size:15px}
+.al{grid-column:1/-1;display:flex;justify-content:space-between;font-size:14px;padding:0 6px 2px;opacity:.85}
 </style>
 <section style="grid-area:k" aria-label="Clavier"><div id="kb"></div><div class="r"><button class="b" id="share" hidden>Copier mon résultat</button><button class="b" id="aid">Aide</button></div></section>
 </div>
@@ -59,7 +61,7 @@ h1{font:400 clamp(40px,8vw,58px)/1 var(--tf);margin:0 0 8px}p{margin:0 0 10px}
 #sb{min-height:52px;margin:10px 0 0;text-align:center;font-size:20px;line-height:1.25}
 #lb{margin:14px 0 0;padding:0;list-style:none}#lb li{padding:5px 0;border-top:1px solid #fff1dc66}#lb b{font:400 20px/1.2 var(--tf)}#lb li:has(b){border:0;padding-top:10px}
 @media(min-width:680px) and (max-width:900px){#gb button,.et .w.w{font-size:13.5px}}
-#pk .b{min-width:44px;padding:6px 12px}@media(min-width:680px){#p1{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.rg p:last-child{margin-bottom:0}@media(min-width:680px){#p1{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
 /* fin de partie : carte, puis grille étiquetée */
 .et{display:grid;grid-template-columns:minmax(0,.92fr) repeat(4,minmax(0,1fr));gap:4px}
 @media(max-width:480px){.et{margin-inline:-8px}}
@@ -79,7 +81,7 @@ h1{font:400 clamp(40px,8vw,58px)/1 var(--tf);margin:0 0 8px}p{margin:0 0 10px}
 
 </style>
 <div class="gm" id="p1" role="tabpanel" aria-labelledby="tab1" hidden>
-<header style="grid-area:t"><h1>Carrefour</h1><p id="cj"></p><p>Range les seize mots : chaque ligne a un point commun, chaque colonne aussi. Touche deux mots pour les échanger. Tu as quatre vérifications, pas une de plus.</p><p>Tout se joue sur le sens des mots et les expressions, jamais sur leurs lettres. L'ordre des lignes et des colonnes ne compte pas.</p></header>
+<header style="grid-area:t"><h1>Carrefour</h1><p id="cj"></p><p>Chaque ligne et chaque colonne a un point commun caché.</p></header><div style="grid-area:r" class="rg"><p>Touche deux mots pour les échanger. Tu as quatre vérifications, pas une de plus.</p><p>Tout se joue sur le sens des mots et les expressions, jamais sur leurs lettres. L'ordre des lignes et des colonnes ne compte pas.</p></div>
 <section style="grid-area:b" aria-label="Grille de mots"><div id="gb"></div><div id="fi" hidden></div><div id="sb" role="status"></div></section>
 <section style="grid-area:k"><div class="r"><button class="b" id="vb">Vérifier</button><button class="b" id="mix">Mélanger</button><button class="b" id="rb">Voir la réponse</button><button class="b" id="op" hidden></button><button class="b" id="cb" hidden>Copier mon résultat</button></div></section></div>
 <style>
@@ -94,6 +96,12 @@ h1{font:400 clamp(40px,8vw,58px)/1 var(--tf);margin:0 0 8px}p{margin:0 0 10px}
 .tr .on{background:var(--c);animation:on .3s both;animation-delay:calc(var(--n)*90ms)}@keyframes on{from{background:#2a0f0526;transform:scale(.6)}}
 .rp{grid-area:r;width:100%}.rp input,.mo2{display:block;width:100%;height:66px;border:0;border-radius:8px;background:#fff1dc;color:#2a0f05;text-align:center;font:400 clamp(24px,7vw,30px)/66px var(--tf);padding:0 8px}
 .rp input::placeholder{color:#2a0f05;opacity:.4}.mo2.top{border-radius:33px;background:#0d5557;color:#fff1dc}
+#p2 .nx{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-bottom:10px}
+@media(max-width:679px){#p0 h1{font-size:32px;margin-bottom:4px}#p0 header p{margin-bottom:8px}#lg{font-size:14px}#lg .k{width:32px;height:32px;font-size:18px;margin-bottom:3px}#board{max-width:310px}#say{margin-top:4px;min-height:28px}
+ #p1 h1,#p2 h1{font-size:32px;margin-bottom:4px}#p1 header p,#p2 header p{margin-bottom:0}
+ .ci{height:66px;font-size:22px;padding-top:12px}.ci:not([data-c=a]){padding:0 0 12px}.trois .ci:not([data-c=a]){height:62px}.tr{gap:3px}.tr i{width:14px;height:7px}#sc{gap:5px}.rp input,.mo2{height:58px;line-height:58px}#tm{margin:6px 0}
+ #p2 .nx{position:fixed;z-index:5;left:0;right:0;bottom:0;margin:0;flex-wrap:nowrap;justify-content:space-between;background:#2a0f05;color:#fff1dc;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+ #p2 .nx .sco{font-size:34px;margin:0}#p2 .nx small{font-size:16px}#p2 .nx .b{background:#f7b92e;color:#2a0f05;border-color:#f7b92e;min-height:50px;padding:8px 22px;font-weight:600}#p2:has(.nx){padding-bottom:84px}}
 #tm{min-height:26px;margin:10px 0;text-align:center;font-weight:600}#tl{font-size:16px;margin:0}
 #p2 .p{background:var(--ink);color:#fff1dc}
 .sco{font:400 52px/1 var(--tf);margin-bottom:6px}.sco small{font-size:20px}
@@ -110,8 +118,8 @@ h1{font:400 clamp(40px,8vw,58px)/1 var(--tf);margin:0 0 8px}p{margin:0 0 10px}
 .ax{display:flex;justify-content:space-between;max-width:420px;font-size:15px;margin-bottom:8px}.bil>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:9px 0;border-top:1px solid #2a0f0555}.bil>div>b{font:400 24px/1.2 var(--tf)}
 </style>
 <div class="gm" id="p2" role="tabpanel" aria-labelledby="tab2" hidden>
-<header style="grid-area:t"><h1>Trait d’union</h1><p id="tj"></p><p>Trouve le mot qui relie les indices. Cinq manches, un seul essai à chaque fois.</p>
-<details><summary>Comment ça marche</summary><p><b>Manches 1 à 3 :</b> deux indices sans rapport, un mot qui va avec les deux. Cherche les doubles sens.</p><p><b>Manche 4 :</b> trois indices pour un seul mot.</p><p><b>Manche 5 :</b> un synonyme, avec un bonus s’il est rare.</p><p><b>Les points :</b> plus ton mot est proche, plus les perles avancent. Si elles se rejoignent, c’est 1000. Un mot inconnu ne te coûte pas ton essai.</p><p><b>Le classement :</b> il est anonyme. Seuls ton score du jour et un numéro tiré au hasard pour ton appareil sont enregistrés, jamais tes mots.</p><p>Par exemple, pour <b>orage + pâtisserie</b> :</p><ul class="ech" id="ex"></ul></details></header>
+<header style="grid-area:t"><h1>Trait d’union</h1><p id="tj"></p></header><div style="grid-area:r" class="rg"><p>Trouve le mot qui relie les indices. Cinq manches, un seul essai à chaque fois.</p>
+<details><summary>Comment ça marche</summary><p><b>Manches 1 à 3 :</b> deux indices sans rapport, un mot qui va avec les deux. Cherche les doubles sens.</p><p><b>Manche 4 :</b> trois indices pour un seul mot.</p><p><b>Manche 5 :</b> un synonyme, avec un bonus s’il est rare.</p><p><b>Les points :</b> plus ton mot est proche, plus les perles avancent. Si elles se rejoignent, c’est 1000. Un mot inconnu ne te coûte pas ton essai.</p><p><b>Le classement :</b> il est anonyme. Seuls ton score du jour et un numéro tiré au hasard pour ton appareil sont enregistrés, jamais tes mots.</p><p>Par exemple, pour <b>orage + pâtisserie</b> :</p><ul class="ech" id="ex"></ul></details></div>
 <section style="grid-area:b" aria-label="La manche"><p id="tc" style="text-align:center;font-size:20px"></p><form id="tf"><div id="sc"></div><p id="tm" role="status"></p><div class="r" style="justify-content:center" id="tv"><button class="b p">Valider</button></div></form><div id="tk" hidden></div></section>
 <section style="grid-area:k" aria-live="polite"><p id="tl" role="status"></p><div id="tr"></div></section></div>
 </main>
@@ -167,7 +175,9 @@ function key(k){const g=S.g;if(end())return;msg='';
  else if(k=='ent'){if(g.cur.length<5)msg='Il faut cinq lettres.';else if(!W5.has(g.cur))msg=g.cur+' n\'est pas dans mon dictionnaire.';else{g.t.push(g.cur);g.cur='';fresh=true}}
  else if(g.cur.length<5)g.cur+=k;
  save();draw()}
-$('kb').innerHTML=[...AZ].map(l=>`<button data-k="${l}">${l}</button>`).join('')+'<button class="w" id="del" data-k="del">Effacer</button><button class="w" id="ent" data-k="ent">Valider</button>';
+const tel=matchMedia('(max-width:679px)'),tch=l=>`<button data-k="${l}">${l}</button>`,DEL='<button class="w" id="del" data-k="del">Effacer</button>',ENT='<button class="w" id="ent" data-k="ent">Valider</button>';
+const clavier=()=>{$('kb').className=tel.matches?'az':'';$('kb').innerHTML=tel.matches?`<div class="al" aria-hidden="true">${[...AZ].map(l=>`<span>${l}</span>`).join('')}</div>`+[...'AZERTYUIOPQSDFGHJKLM'].map(tch).join('')+ENT+[...'WXCVBN'].map(tch).join('')+DEL:[...AZ].map(tch).join('')+DEL+ENT};
+clavier();tel.addEventListener('change',clavier);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#p2'))return;if(b.dataset.k)return key(b.dataset.k);
  if(b.dataset.tab){tab(+b.dataset.tab);return save()}
  if(b.closest('#p1')){const B=cur(),d=b.dataset;mb='';if(b.id!='rb')sur=false;
@@ -691,8 +701,8 @@ async function valider(){if(occupe||!$('mot'))return;const p=G.p[G.r.length],s=$
 function montre(p,r){scene(p.c,`<div class="mo2 ${r.s==1000?'top':''}">${r.w}</div>`,r.t);$('tm').textContent='';$('tv').hidden=true;
  let v=r.s==1000?'Parfait, les traits se rejoignent.':r.s>=800?'Tout près.':r.s>=600?'Bien vu.':r.s>=400?'Il y a de l’idée.':r.s>=200?'Un peu loin, mais il y a un lien.':'Raté.';
  if('ra'in r){const z=rareteMot(r);v+=` ${r.pr} points de proximité + ${r.ra} de rareté`+(z?` (${z}).`:'.')}
- $('tr').innerHTML=`<div class="sco">${r.s}<small> sur 1000</small></div><p>${v}</p><button class="b p" id="ts">${G.r.length>4?'Voir mon total':'Manche suivante'}</button><ul class="ech">${echelle(p,r)}</ul>`;
- $('ts').focus({preventScroll:true})}
+ $('tr').innerHTML=`<div class="nx"><div class="sco">${r.s}<small> sur 1000</small></div><button class="b p" id="ts">${G.r.length>4?'Voir mon total':'Manche suivante'}</button></div><p>${v}</p><ul class="ech">${echelle(p,r)}</ul>`;
+ $('ts').focus({preventScroll:true});scrollTo(0,0)}
 const phrase=t=>t>=4500?'Magistral.':t>=3500?'Très belle grille.':t>=2500?'Honorable.':t>=1200?'Tu feras mieux demain.':'On va dire que c’était l’échauffement.';
 function fin(){const t=total(G.r);$('tj').textContent='Grille du '+JOUR+'.';$('tc').textContent='Nouvelle grille demain.';$('tf').hidden=true;$('tk').hidden=false;
  $('tk').innerHTML=`<span class="bt">${phrase(t)}</span><span class="pl">${G.r.map((r,i)=>[...Array(8).keys()].map(k=>`<i class="${k<Math.round(r.s/125)?'c'+i%4:''} ${k%2?'d':'g'}" style="--i:${i*8+k}"></i>`).join('')).join('')}</span><span class="to">${t}</span><span>sur 5000, le ${JOUR}</span>`;
@@ -712,7 +722,7 @@ async function classement(){const el=$('rk');if(!el||!BASE.startsWith('https'))r
  }catch{el.innerHTML='<p>Le classement ne répond pas. Ton score du jour est bien gardé ici, repasse plus tard.</p>'}}
 const i18=(p,n)=>{const b=n-p;return p==1?'Personne n’a fait mieux aujourd’hui.':b?`Ton score dépasse ou égale celui de ${b} joueur${b>1?'s':''}.`:'Tout reste à faire demain.'};
 $('tf').addEventListener('submit',e=>{e.preventDefault();valider()});
-$('p2').addEventListener('click',async e=>{const b=e.target.closest('button');if(b?.id=='ts')G.r.length>4?fin():manche(true);
+$('p2').addEventListener('click',async e=>{const b=e.target.closest('button');if(b?.id=='ts'){G.r.length>4?fin():manche(true);scrollTo(0,0)}
  if(b?.id=='tp'){const x=`Trait d’union, ${JOUR} : ${total(G.r)}/5000\n`+G.r.map(r=>{const k=Math.round(r.s/125);return'●'.repeat(k)+'○'.repeat(8-k)+' '+r.s}).join('\n');try{await navigator.clipboard.writeText(x);b.textContent='Copié'}catch{b.textContent='Copie impossible ici'}}});
 $('ex').innerHTML=barreaux([['éclair',1000],['tonnerre',432],['foudre',428],['gâteau',344],['pluie',320],['faim',158]]);
 // le dictionnaire (6 Mo) ne se charge que si on ouvre ce jeu
