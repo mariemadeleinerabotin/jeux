@@ -104,11 +104,14 @@ h1{font:400 clamp(40px,8vw,58px)/1 var(--tf);margin:0 0 8px}p{margin:0 0 10px}
 .pl{max-width:300px;margin:18px auto;display:grid!important;grid-template-columns:repeat(8,1fr);row-gap:5px}.pl i{aspect-ratio:1/1.1;background:#2a0f0514;animation:pp .4s both;animation-delay:calc(var(--i)*22ms)}.pl .g{border-radius:50% 0 0 50%}.pl .d{border-radius:0 50% 50% 0}
 .pl .c0{background:#0d5557}.pl .c1{background:#e2571f}.pl .c2{background:#f7b92e}.pl .c3{background:#f0987f}
 .to{font:400 64px/1 var(--tf)}
-.bil{margin-top:12px}.bil>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:9px 0;border-top:1px solid #2a0f0555}.bil>div>b{font:400 24px/1.2 var(--tf)}
+.bil{margin-top:12px}
+#rk{margin:16px 0}#rk:empty{margin:0}#rk h2{font:400 30px/1.1 var(--tf);margin:0 0 10px}
+.hi{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;height:108px;max-width:420px;align-items:end;border-bottom:2px solid #2a0f05}.hi div{display:grid;gap:2px}.hi i{height:16px;border-radius:16px 16px 0 0;background:#ad3c17}.hi .moi i{background:#0d5557}
+.ax{display:flex;justify-content:space-between;max-width:420px;font-size:15px;margin-bottom:8px}.bil>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:9px 0;border-top:1px solid #2a0f0555}.bil>div>b{font:400 24px/1.2 var(--tf)}
 </style>
 <div class="gm" id="p2" role="tabpanel" aria-labelledby="tab2" hidden>
 <header style="grid-area:t"><h1>Trait d’union</h1><p id="tj"></p><p>Trouve le mot qui relie les indices. Cinq manches, un seul essai à chaque fois.</p>
-<details><summary>Comment ça marche</summary><p><b>Manches 1 à 3 :</b> deux indices sans rapport, un mot qui va avec les deux. Cherche les doubles sens.</p><p><b>Manche 4 :</b> trois indices pour un seul mot.</p><p><b>Manche 5 :</b> un synonyme, avec un bonus s’il est rare.</p><p><b>Les points :</b> plus ton mot est proche, plus les perles avancent. Si elles se rejoignent, c’est 1000. Un mot inconnu ne te coûte pas ton essai.</p><p>Par exemple, pour <b>orage + pâtisserie</b> :</p><ul class="ech" id="ex"></ul></details></header>
+<details><summary>Comment ça marche</summary><p><b>Manches 1 à 3 :</b> deux indices sans rapport, un mot qui va avec les deux. Cherche les doubles sens.</p><p><b>Manche 4 :</b> trois indices pour un seul mot.</p><p><b>Manche 5 :</b> un synonyme, avec un bonus s’il est rare.</p><p><b>Les points :</b> plus ton mot est proche, plus les perles avancent. Si elles se rejoignent, c’est 1000. Un mot inconnu ne te coûte pas ton essai.</p><p><b>Le classement :</b> il est anonyme. Seuls ton score du jour et un numéro tiré au hasard pour ton appareil sont enregistrés, jamais tes mots.</p><p>Par exemple, pour <b>orage + pâtisserie</b> :</p><ul class="ech" id="ex"></ul></details></header>
 <section style="grid-area:b" aria-label="La manche"><p id="tc" style="text-align:center;font-size:20px"></p><form id="tf"><div id="sc"></div><p id="tm" role="status"></p><div class="r" style="justify-content:center" id="tv"><button class="b p">Valider</button></div></form><div id="tk" hidden></div></section>
 <section style="grid-area:k" aria-live="polite"><p id="tl" role="status"></p><div id="tr"></div></section></div>
 </main>
@@ -693,7 +696,21 @@ function montre(p,r){scene(p.c,`<div class="mo2 ${r.s==1000?'top':''}">${r.w}</d
 const phrase=t=>t>=4500?'Magistral.':t>=3500?'Très belle grille.':t>=2500?'Honorable.':t>=1200?'Tu feras mieux demain.':'On va dire que c’était l’échauffement.';
 function fin(){const t=total(G.r);$('tj').textContent='Grille du '+JOUR+'.';$('tc').textContent='Nouvelle grille demain.';$('tf').hidden=true;$('tk').hidden=false;
  $('tk').innerHTML=`<span class="bt">${phrase(t)}</span><span class="pl">${G.r.map((r,i)=>[...Array(8).keys()].map(k=>`<i class="${k<Math.round(r.s/125)?'c'+i%4:''} ${k%2?'d':'g'}" style="--i:${i*8+k}"></i>`).join('')).join('')}</span><span class="to">${t}</span><span>sur 5000, le ${JOUR}</span>`;
- $('tr').innerHTML=`<button class="b" id="tp">Copier mon score</button><div class="bil">${G.r.map((r,i)=>`<div><span><b>${G.p[i].c.join(' + ')}</b><br>Ton mot : ${r.w}${r.s<1000?'. Le meilleur : '+(r.m||G.p[i].b.slice(0,3).join(', ')):''}</span><b>${r.s}</b></div>`).join('')}</div>`}
+ $('tr').innerHTML=`<button class="b" id="tp">Copier mon score</button><div id="rk" aria-live="polite"></div><div class="bil">${G.r.map((r,i)=>`<div><span><b>${G.p[i].c.join(' + ')}</b><br>Ton mot : ${r.w}${r.s<1000?'. Le meilleur : '+(r.m||G.p[i].b.slice(0,3).join(', ')):''}</span><b>${r.s}</b></div>`).join('')}</div>`;classement()}
+// classement anonyme : actif seulement sur la version en ligne
+const BASE='https://pmklwrkfkpiuauxpcacc.supabase.co',CLE='sb_publishable_IgGznyc8xQxlNz3ajwE9Dg_l2IOmbcG';
+async function classement(){const el=$('rk');if(!el||!BASE.startsWith('https'))return;let id;
+ try{id=localStorage.getItem('joueur');if(!id){id=crypto.randomUUID();localStorage.setItem('joueur',id)}}catch{return}
+ el.innerHTML='<p>Je compare avec les autres joueurs…</p>';
+ try{const d=new Date(),j=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+  const r=await fetch(BASE+'/rest/v1/rpc/classer',{method:'POST',headers:{apikey:CLE,'Content-Type':'application/json'},body:JSON.stringify({p_jour:j,p_joueur:id,p_score:total(G.r)}),signal:AbortSignal.timeout(12000)});
+  if(!r.ok)throw 0;const c=await r.json(),n=+c.total,pl=+c.place,moi=Math.min(9,Math.floor(c.score/500)),t=c.tranches.map(Number),mx=Math.max(...t);
+  if(n<5){el.innerHTML=`<h2>Le classement du jour</h2><p>Il s’ouvre à partir de 5 joueurs. ${n>1?'Vous êtes '+n+' pour l’instant':'Personne d’autre n’a encore fini'} : repasse plus tard.</p>`;return}
+  // au-delà de 6 joueurs dans une tranche, une pastille en représente plusieurs
+  const u=Math.ceil(mx/6);
+  el.innerHTML=`<h2>${pl}${pl==1?'re':'e'} place sur ${n}</h2><div class="hi" role="img" aria-label="Répartition des ${n} scores du jour, de 0 à 5000">${t.map((x,i)=>`<div class="${i==moi?'moi':''}">${'<i></i>'.repeat(Math.ceil(x/u))}</div>`).join('')}</div><div class="ax"><span>0</span><span>2500</span><span>5000</span></div><p>${i18(pl,n)} Ta colonne est en bleu canard.${u>1?` Une pastille = ${u} joueurs au plus.`:''}</p>`;
+ }catch{el.innerHTML='<p>Le classement ne répond pas. Ton score du jour est bien gardé ici, repasse plus tard.</p>'}}
+const i18=(p,n)=>{const b=n-p;return p==1?'Personne n’a fait mieux aujourd’hui.':b?`Ton score dépasse ou égale celui de ${b} joueur${b>1?'s':''}.`:'Tout reste à faire demain.'};
 $('tf').addEventListener('submit',e=>{e.preventDefault();valider()});
 $('p2').addEventListener('click',async e=>{const b=e.target.closest('button');if(b?.id=='ts')G.r.length>4?fin():manche(true);
  if(b?.id=='tp'){const x=`Trait d’union, ${JOUR} : ${total(G.r)}/5000\n`+G.r.map(r=>{const k=Math.round(r.s/125);return'●'.repeat(k)+'○'.repeat(8-k)+' '+r.s}).join('\n');try{await navigator.clipboard.writeText(x);b.textContent='Copié'}catch{b.textContent='Copie impossible ici'}}});
