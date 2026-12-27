@@ -21,7 +21,9 @@ nav .b{padding:6px clamp(9px,2.6vw,14px);font-size:clamp(15px,4.2vw,17px)}nav.r{
 .b[aria-pressed=true],.b[aria-selected=true]{background:var(--ink);color:var(--on)}
 .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><svg class="fr" width="100%" height="36" aria-hidden="true" style="display:block"><defs><pattern id="m" width="180" height="36" patternUnits="userSpaceOnUse"><path d="M0 0h180v36H0z" fill="#0a4143"/><path d="M36 0H18a18 18 0 0 0 0 36h18z" fill="#f36f2b"/><path d="M36 0h18a18 18 0 0 1 0 36H36z" fill="#f7b92e"/><circle cx="90" cy="18" r="18" fill="#fff1dc"/><path d="M108 0h18a18 18 0 0 1 0 36h-18z" fill="#f7b92e"/><path d="M180 0h-18a18 18 0 0 0 0 36h18z" fill="#f36f2b"/></pattern></defs><path fill="url(#m)" d="M0 0h4000v36H0z"/></svg><nav class="r" role="tablist" aria-label="Jeux"><button class="b hm" role="tab" id="tab3" data-tab="3" aria-controls="p3" aria-label="Accueil"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12a10 10 0 0 1 20 0z" fill="currentColor"/><path d="M5 14h14v8h-4v-4a3 3 0 0 0-6 0v4H5z" fill="currentColor"/></svg></button><button class="b" role="tab" id="tab0" data-tab="0" aria-controls="p0">Avant / Après</button><button class="b" role="tab" id="tab1" data-tab="1" aria-controls="p1">Carrefour</button><button class="b" role="tab" id="tab2" data-tab="2" aria-controls="p2">Trait d’union</button></nav>
+</style></head><body><svg class="fr" width="100%" height="36" aria-hidden="true" style="display:block"><defs><pattern id="m" width="180" height="36" patternUnits="userSpaceOnUse"><path d="M0 0h180v36H0z" fill="#0a4143"/><path d="M36 0H18a18 18 0 0 0 0 36h18z" fill="#f36f2b"/><path d="M36 0h18a18 18 0 0 1 0 36H36z" fill="#f7b92e"/><circle cx="90" cy="18" r="18" fill="#fff1dc"/><path d="M108 0h18a18 18 0 0 1 0 36h-18z" fill="#f7b92e"/><path d="M180 0h-18a18 18 0 0 0 0 36h18z" fill="#f36f2b"/></pattern></defs><path fill="url(#m)" d="M0 0h4000v36H0z"/></svg><script>const ESSAI=/[?&]essai/.test(location.search);</script>
+<div id="es" hidden><span>Mode essai, rien n’est enregistré.</span><button class="b" onclick="location.reload()">Nouvelles parties</button></div><script>document.getElementById("es").hidden=!ESSAI</script>
+<nav class="r" role="tablist" aria-label="Jeux"><button class="b hm" role="tab" id="tab3" data-tab="3" aria-controls="p3" aria-label="Accueil"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12a10 10 0 0 1 20 0z" fill="currentColor"/><path d="M5 14h14v8h-4v-4a3 3 0 0 0-6 0v4H5z" fill="currentColor"/></svg></button><button class="b" role="tab" id="tab0" data-tab="0" aria-controls="p0">Avant / Après</button><button class="b" role="tab" id="tab1" data-tab="1" aria-controls="p1">Carrefour</button><button class="b" role="tab" id="tab2" data-tab="2" aria-controls="p2">Trait d’union</button></nav>
 <main>
 <style>
 #p3{max-width:640px;margin:auto;padding:26px 0 44px;overflow-x:clip}#p3 header{padding:0 20px;margin-bottom:22px}#p3 h1{font-size:clamp(46px,13vw,76px);margin:0 0 8px}#p3 header p{font-size:19px;margin:0}
@@ -33,6 +35,7 @@ nav .b{padding:6px clamp(9px,2.6vw,14px);font-size:clamp(15px,4.2vw,17px)}nav.r{
 .tu .ro{width:62px;height:62px;margin:0;display:grid;place-content:center;border:2px solid currentColor;border-radius:50%;font:400 21px/1 var(--tf)}.tu .fini{background:#fff1dc;color:#2a0f05;border-color:#fff1dc}
 #jf{padding:14px 20px 0;display:grid;gap:10px;justify-items:start}#jf p{margin:0;font-size:19px}#p3 #jp{display:flex;gap:10px;align-items:center;background:var(--ink);color:#fff1dc;min-height:50px;padding:8px 24px}
 /* on écrit au clavier du téléphone : tout ce qui n'est pas le jeu s'efface */
+#es{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#2a0f05;color:#fff1dc;padding:6px 16px;font-size:16px}.tape #es{display:none}
 .mini{display:none}#nat{display:none}
 @media(max-width:679px){
 #board{position:relative}#nat{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;font-size:20px;z-index:2}#board.fin #nat{display:none}
@@ -149,7 +152,7 @@ const W5=new Set("ABATSABBESABCESABETIABIMAABIMEABOIEABOISABOLIABORDABOTSABOUTAB
 const SEC=["COEUR", "VALSE", "HIVER", "SABLE", "DANSE", "BLANC", "CARTE", "FORET", "OLIVE", "PORTE", "GENOU", "ORAGE", "FRUIT", "JUPON", "BALAI", "SUCRE", "MONDE", "POCHE", "CHIEN", "ECOLE", "LAMPE", "TRAIN", "VERRE", "POMME", "PLAGE", "TIGRE", "SALON", "TASSE", "LAPIN", "MOULE", "MELON", "FUSEE", "PIANO", "JAUNE", "TABLE", "BIJOU", "ENCRE", "NUAGE", "PLUIE", "RUBAN", "RADIO", "VOILE", "LIVRE", "HERBE", "FLEUR", "AVION", "ROUGE", "SIROP", "CRABE", "ACIER", "ETUDE", "SAUGE", "CORDE", "CYCLE", "LARGE", "OPERA", "GENRE", "POIDS", "FRERE", "AIMER", "BOIRE", "SINGE", "ARENE", "VILLE", "FOULE", "SIEGE", "PECHE", "SERRE", "PIECE", "HOTEL", "CARRE", "BAGUE", "DROIT", "GAMIN", "SOUPE", "SALLE", "DINER", "ISSUE", "PUITS", "BETON", "BLOND", "OASIS", "BARON", "CABLE", "METAL", "CIDRE", "MAGIE", "CREPE", "LUTIN", "ASTRE", "GAZON", "PANNE", "AROME", "DESIR", "COUDE", "LEGER", "TITRE", "BRUIT", "REGLE", "GRAIN", "ALGUE", "QUEUE", "LASER", "RONDE", "NOEUD", "DEBUT", "ONCLE", "PAROI", "PLUME", "BARBE", "VOTRE", "BAZAR", "NAPPE", "MANGE", "FIBRE", "RAYON", "BOTTE", "CHAUD", "SELLE", "PLACE", "TALON", "CRIME", "BRISE", "ENVIE", "CAUSE", "PELLE", "CANAL", "PAUSE", "HOMME", "MIXTE", "SAUCE", "IMAGE", "AGILE", "HUILE", "ECLAT", "COLIS", "LINGE", "IDEAL", "DOIGT", "VISON", "METRO", "JOUET", "ROBOT", "OCEAN", "TRACE", "FLUTE", "FOIRE", "EPAVE", "SEIZE", "REINE", "CYGNE", "LISTE", "ARGOT", "PHOTO", "FABLE", "ECRIN", "EPICE", "TONNE", "TOILE", "COUPE", "HERON", "CHENE", "GUIDE", "VESTE", "CHAIR", "SAVON", "CANOE", "POIRE", "POINT", "PERLE", "LIGNE", "VITRE", "EMAIL", "BRUME", "CLAIR", "LAINE", "CHUTE", "ANCRE", "BISON", "BANDE", "ADIEU", "ENFER", "QUAND", "ZEBRE", "PLAIE", "PASSE", "ETAGE", "FRAIS", "TEMPS", "ARBRE", "BOITE", "GLOBE", "REVUE", "ECRAN", "ALBUM", "SOEUR", "GLACE", "AUTRE", "FACON", "BATON", "RUINE", "LACET", "SCENE", "BONTE", "DRAME", "ROUTE", "OTAGE", "COMTE", "BIDON", "MOINS", "PISTE", "TERRE", "EPINE", "CALME", "VENTE", "DOUTE", "RUCHE", "EVEIL", "STAGE", "RICHE", "GIVRE", "MUSEE", "MAIRE", "FERME", "MOTIF", "FROID", "LEVRE", "GOMME", "SABOT", "VIDEO", "HALTE", "PHARE", "USINE", "CONTE", "LARME", "RAMPE", "ANGLE", "BELGE", "FOLIE", "BRAVE", "HIBOU", "MOTTE", "PULPE", "TAPIS", "GRAND", "POULE", "TENTE", "PRUNE", "NEIGE", "TARTE", "DIGUE", "AMOUR", "ROMAN", "ELEVE", "APPEL", "WAGON", "REPAS", "CADRE", "VERBE", "ROCHE", "PETIT", "VAGUE", "RADIS", "FUMEE", "LOUPE", "STYLO", "OUTIL", "TOTEM", "BUCHE", "SUEUR", "PANDA", "GARDE", "VIGNE", "MATIN", "VIRUS", "MARDI", "TRONC", "PRISE", "CHOSE", "COURS", "MERCI", "DELTA", "JETON", "SIGNE", "TRAIT", "AIGLE", "NUQUE", "ATOUT", "MOYEN", "ORDRE", "JEUNE", "NOTRE", "TUILE", "FORGE", "BOULE", "MARGE", "NAVET", "CREME"];
 const MAX=4,VMAX=4;
 const $=i=>document.getElementById(i),AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ',now=new Date();
-const today=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
+const today=ESSAI?1e5+Math.floor(Math.random()*1e5):Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
 const JOUR=now.toLocaleDateString('fr-FR',{day:'numeric',month:'long'}).replace(/^1 /,'1er '),DEBUT=20814; // 27 décembre 2026 : première grille
 const game=(d,i)=>({d,i,t:[],cur:''}),daily=()=>game(today,today%SEC.length);
 const CAR=[{"l": ["un aliment", "un animal", "un objet usuel", "le corps"], "c": ["un idiot (quel cornichon, quelle cruche, bête comme ses pieds)", "des poils", "c'est rose", "la mémoire"], "w": [["Cornichon", "Kiwi", "Jambon", "Madeleine"], ["Âne", "Caniche", "Flamant", "Éléphant"], ["Cruche", "Brosse", "Gomme", "Agenda"], ["Pieds", "Sourcil", "Langue", "Cerveau"]], "id": "cornichon"}, {"l": ["un animal", "un métier", "un vêtement", "un lieu"], "c": ["une toile", "la peur", "la nuit", "l'eau"], "w": [["Araignée", "Loup", "Chouette", "Dauphin"], ["Peintre", "Clown", "Astronome", "Plombier"], ["Espadrille", "Cagoule", "Pyjama", "Maillot"], ["Cinéma", "Cimetière", "Hôtel", "Piscine"]], "id": "araignee"}, {"l": ["le corps", "le chantier", "la maison", "la fête"], "c": ["une mèche", "casser (les pieds, la vaisselle, l'ambiance, ou pas des briques)", "ça coule", "c'est blanc"], "w": [["Cheveux", "Pieds", "Sang", "Squelette"], ["Perceuse", "Briques", "Béton", "Plâtre"], ["Bougie", "Vaisselle", "Robinet", "Draps"], ["Pétard", "Ambiance", "Champagne", "Mariée"]], "id": "meches"}, {"l": ["le sport", "la musique", "la cuisine", "le transport"], "c": ["des pédales", "le mensonge (c'est du pipeau, raconter des salades, mener en bateau)", "ça va vite", "l'Italie"], "w": [["Spinning", "Feinte", "Sprint", "Calcio"], ["Piano", "Pipeau", "Allegro", "Mandoline"], ["Poubelle", "Salades", "Fast-food", "Pizza"], ["Pédalo", "Bateau", "TGV", "Gondole"]], "id": "pedales"}, {"l": ["un animal", "un objet", "une plante", "une personne"], "c": ["des dents (le pissenlit s'appelle aussi dent-de-lion)", "Noël", "la chance (une veine de cocu !)", "ça pique"], "w": [["Requin", "Renne", "Coccinelle", "Moustique"], ["Peigne", "Guirlande", "Grigri", "Seringue"], ["Pissenlit", "Sapin", "Trèfle", "Ortie"], ["Dentiste", "Lutin", "Cocu", "Escrimeur"]], "id": "requin"}];
@@ -194,7 +197,7 @@ document.addEventListener('tu',()=>{if(S?.tab==3)accueil()});
 function tab(t){S.tab=t;document.documentElement.dataset.tab=t;document.dispatchEvent(new CustomEvent('onglet',{detail:t}));if(t==3)accueil();for(const i of[0,1,2,3]){$('p'+i).hidden=i!=t;$('tab'+i).setAttribute('aria-selected',i==t)}}
 const st=(l,x)=>l==x?'ok':x<l?'av':'ap',sec=()=>SEC[S.g.i];
 const won=()=>S.g.t.at(-1)==sec(),end=()=>won()||S.g.t.length>=MAX;
-const save=()=>{try{localStorage.setItem('avap1',JSON.stringify(S))}catch{}};
+const save=()=>{try{ESSAI||localStorage.setItem('avap1',JSON.stringify(S))}catch{}};
 function draw(){const g=S.g,s=sec(),T={ok:'bonne lettre',av:'la bonne est avant',ap:'la bonne est après'};
  $('rows').innerHTML=[...Array(Math.max(MAX,g.t.length)).keys()].map(r=>{const p=g.t[r],w=p||(r==g.t.length?g.cur:'');return'<div class="row">'+[0,1,2,3,4].map(i=>{const l=w[i]||'';if(!p)return`<div class="k">${l}</div>`;const k=st(l,s[i]);return`<div class="k ${k} ${fresh&&r==g.t.length-1?'new':''}" style="--i:${i}" role="img" aria-label="${l}, ${T[k]}">${l}</div>`}).join('')+'</div>'}).join('');fresh=false;
  $('rng').innerHTML=S.help&&!end()?[0,1,2,3,4].map(i=>{let a=0,b=25;g.t.forEach(w=>{const x=AZ.indexOf(w[i]),k=st(w[i],s[i]);if(k=='ok')a=b=x;else if(k=='av')b=Math.min(b,x-1);else a=Math.max(a,x+1)});return`<div class="z">${a==b?AZ[a]:AZ[a]+' à '+AZ[b]}</div>`}).join(''):'';
@@ -235,8 +238,8 @@ document.addEventListener('keydown',e=>{if(!S||S.tab||e.target.id=='nat'||e.ctrl
  if(e.key=='Backspace'){key('del');e.preventDefault()}
  else if(e.key=='Enter'){const b=e.target.closest?.('button');if(!b||b.dataset.k||S.g.cur){key('ent');e.preventDefault()}}
  else if(e.key.length==1&&AZ.includes(k))key(k)});
-document.addEventListener('visibilitychange',()=>{const n=new Date();if(!document.hidden&&Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)!=today)location.reload()});
-const start=d=>{S=d?.S;if(!S)try{S=JSON.parse(localStorage.getItem('avap1'))}catch{}
+document.addEventListener('visibilitychange',()=>{const n=new Date();if(!ESSAI&&!document.hidden&&Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)!=today)location.reload()});
+const start=d=>{S=d?.S;if(!S)try{S=ESSAI?null:JSON.parse(localStorage.getItem('avap1'))}catch{}
  if(!S?.g||!SEC[S.g.i])S={help:false,g:daily()};if(S.g.d!=today)S.g=S.day?.d==today?S.day:daily();delete S.day;S.c??={};cur();tab(S.vu==today&&S.tab<3?S.tab:3);S.vu=today;draw();drawB();save()};
 window.claude?.hot?.snapshot?.(()=>({S}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
@@ -638,8 +641,8 @@ const DEBUT=Date.UTC(2026,11,21),auj=()=>{const d=new Date;return Math.floor((Da
 const dateDe=n=>new Date(DEBUT+(n-1)*864e5);
 const fmt=(n,o)=>dateDe(n).toLocaleDateString('fr-FR',{timeZone:'UTC',...o});
 /* sauvegarde dans ce navigateur */
-let mem={jours:{}};try{mem=JSON.parse(localStorage.getItem('trait-union'))||mem}catch(e){}
-const garde=()=>{try{localStorage.setItem('trait-union',JSON.stringify(mem))}catch(e){}};
+let mem={jours:{}};try{if(!ESSAI)mem=JSON.parse(localStorage.getItem('trait-union'))||mem}catch(e){}
+const garde=()=>{try{ESSAI||localStorage.setItem('trait-union',JSON.stringify(mem))}catch(e){}};
 /* grille du jour n, la même pour tout le monde. pool : 0-2 grilles du jour, 3-5 parties libres,
    6-8 premières grilles (n° 1 à 7), gardées pour les manches jouées avant le passage au tout difficile */
 let parCle;
@@ -726,7 +729,7 @@ const scene=(c,rep,t)=>{const el=$('sc');el.className=c.length==3?'trois':c.leng
  el.querySelectorAll('.tr').forEach((x,i)=>x.dataset.c='abc'[i])};
 let G=null,occupe=false;const total=r=>r.reduce((a,x)=>a+x.s,0);
 window.etatTU=()=>{const r=mem.jours[N]||[];return{n:r.length,t:total(r)}};
-function ouvre(){if(G)return;G={n:N,p:grille(N),r:mem.jours[N]||[]};G.r.length>4?fin():manche();if(G.r.length<5)lancer()}
+function ouvre(){if(G)return;const tire=(a,n)=>a.map(p=>[Math.random(),p]).sort((x,y)=>x[0]-y[0]).slice(0,n).map(x=>x[1]);G={n:N,p:ESSAI?[...tire(pool[3],3),...tire(pool[4],1),...tire(pool[5],1)]:grille(N),r:mem.jours[N]||[]};G.r.length>4?fin():manche();if(G.r.length<5)lancer()}
 function manche(vise){const i=G.r.length,p=G.p[i];
  $('tj').textContent='Grille du '+JOUR+', manche '+(i+1)+' sur 5.';
  $('tc').textContent=p.c.length==1?'Trouve un synonyme. Plus il est exact et rare, plus il rapporte.':p.c.length==2?'Quel mot va avec les deux ?':'Quel mot va avec les trois ?';
@@ -749,7 +752,7 @@ function fin(){const t=total(G.r);$('tj').textContent='Grille du '+JOUR+'.';$('t
  $('tr').innerHTML=`<div class="r">${window.suiteJeu(2)}<button class="b" data-tab="3">Partager</button></div><div id="rk" aria-live="polite"></div><div class="bil">${G.r.map((r,i)=>`<div><span><b>${G.p[i].c.join(' + ')}</b><br>Ton mot : ${r.w}${r.s<1000?'. Le meilleur : '+(r.m||G.p[i].b.slice(0,3).join(', ')):''}</span><b>${r.s}</b></div>`).join('')}</div>`;classement()}
 // classement anonyme : actif seulement sur la version en ligne
 const BASE='https://pmklwrkfkpiuauxpcacc.supabase.co',CLE='sb_publishable_IgGznyc8xQxlNz3ajwE9Dg_l2IOmbcG';
-async function classement(){const el=$('rk');if(!el||!BASE.startsWith('https'))return;let id;
+async function classement(){const el=$('rk');if(!el)return;if(ESSAI){el.innerHTML='<p>Mode essai : pas de classement.</p>';return}if(!BASE.startsWith('https'))return;let id;
  try{id=localStorage.getItem('joueur');if(!id){id=crypto.randomUUID();localStorage.setItem('joueur',id)}}catch{return}
  el.innerHTML='<p>Je compare avec les autres joueurs…</p>';
  try{const d=new Date(),j=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
